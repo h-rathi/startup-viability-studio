@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Startup Viability Studio</title>
+    <meta name="description" content="A local-first startup idea validation tool with stakeholder alignment, competitor analysis, TAM/SAM/SOM, evidence tracking, and validation experiment planning." />
+    <meta name="keywords" content="startup validation, idea validation, founder tools, market research, competitor analysis, TAM SAM SOM, customer discovery, product market fit" />
+    <meta property="og:title" content="Startup Viability Studio" />
+    <meta property="og:description" content="Validate startup ideas from the point of view of customers, investors, founders, teams, partners, and regulators." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/banner.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Startup Viability Studio" />
+    <meta name="twitter:description" content="Stakeholder-first startup idea validation with proof gaps, competitor analysis, and launch experiments." />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Startup Viability Studio",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "description": "A local-first startup idea validation tool with stakeholder alignment, competitor analysis, evidence tracking, and validation experiment planning.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">SV</div>
+          <div>
+            <p class="eyebrow">Decision workspace</p>
+            <h1>Startup Viability Studio</h1>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Workspace sections">
+          <button class="nav-tab active" data-view="dashboard" type="button">
+            <span aria-hidden="true">D</span> Dashboard
+          </button>
+          <button class="nav-tab" data-view="stakeholders" type="button">
+            <span aria-hidden="true">S</span> Stakeholders
+          </button>
+          <button class="nav-tab" data-view="market" type="button">
+            <span aria-hidden="true">M</span> Market
+          </button>
+          <button class="nav-tab" data-view="evidence" type="button">
+            <span aria-hidden="true">E</span> Evidence
+          </button>
+          <button class="nav-tab" data-view="alignment" type="button">
+            <span aria-hidden="true">A</span> Alignment
+          </button>
+          <button class="nav-tab" data-view="portfolio" type="button">
+            <span aria-hidden="true">P</span> Portfolio
+          </button>
+          <button class="nav-tab" data-view="launch" type="button">
+            <span aria-hidden="true">L</span> Launch
+          </button>
+          <button class="nav-tab" data-view="fit" type="button">
+            <span aria-hidden="true">X</span> Fit
+          </button>
+          <button class="nav-tab" data-view="scenario" type="button">
+            <span aria-hidden="true">F</span> Scenarios
+          </button>
+          <button class="nav-tab" data-view="report" type="button">
+            <span aria-hidden="true">R</span> Report
+          </button>
+        </nav>
+
+        <div class="sidebar-note">
+          <p class="eyebrow">Method</p>
+          <p>
+            Scores combine desirability, feasibility, viability, defensibility,
+            timing, and stakeholder friction.
+          </p>
+        </div>
+      </aside>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">From idea to investment memo</p>
+            <h2>Check whether a startup idea can work before you spend months building it.</h2>
+            <p>
+              Model the idea from each stakeholder's point of view, expose weak
+              assumptions, and turn the result into an action plan.
+            </p>
+          </div>
+          <div class="score-ring" aria-label="Overall viability score">
+            <svg viewBox="0 0 120 120" role="img" aria-labelledby="scoreTitle">
+              <title id="scoreTitle">Overall viability score</title>
+              <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+              <circle class="ring-meter" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div>
+              <strong id="overallScore">0</strong>
+              <span>/100</span>
+              <small id="scoreLabel">Not assessed</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="view active" id="dashboard">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Input room</p>
+              <h2>Describe the idea</h2>
+            </div>
+            <div class="actions">
+              <button class="icon-button" id="loadExample" type="button" title="Load sample idea">↺</button>
+              <button class="icon-button" id="exportWorkspace" type="button" title="Export workspace">↓</button>
+              <button class="icon-button" id="importWorkspace" type="button" title="Import workspace">↑</button>
+              <button class="icon-button" id="resetAll" type="button" title="Reset workspace">×</button>
+            </div>
+          </div>
+          <input id="workspaceFile" type="file" accept="application/json" hidden />
+
+          <div class="workspace-grid">
+            <form class="panel idea-form" id="ideaForm">
+              <label>
+                Startup idea
+                <textarea id="idea" rows="4" placeholder="Example: AI bookkeeping assistant for small retailers"></textarea>
+              </label>
+              <div class="two-col">
+                <label>
+                  Target customer
+                  <input id="customer" type="text" placeholder="Who feels the pain first?" />
+                </label>
+                <label>
+                  Business model
+                  <select id="model">
+                    <option value="subscription">Subscription</option>
+                    <option value="transaction">Transaction fee</option>
+                    <option value="marketplace">Marketplace</option>
+                    <option value="hardware">Hardware + service</option>
+                    <option value="enterprise">Enterprise sales</option>
+                    <option value="ads">Advertising</option>
+                  </select>
+                </label>
+              </div>
+              <label>
+                Core promise
+                <input id="promise" type="text" placeholder="What measurable outcome improves?" />
+              </label>
+            </form>
+
+            <div class="panel">
+              <div class="panel-title">
+                <h3>Go / no-go signal</h3>
+                <span id="decisionBadge" class="badge neutral">Awaiting inputs</span>
+              </div>
+              <p id="decisionText" class="decision-text">
+                Move the assessment sliders to generate a stakeholder-aware verdict.
+              </p>
+              <div class="metric-strip">
+                <div>
+                  <span id="confidenceScore">0%</span>
+                  <small>Confidence</small>
+                </div>
+                <div>
+                  <span id="riskScore">0%</span>
+                  <small>Risk load</small>
+                </div>
+                <div>
+                  <span id="stakeholderScore">0%</span>
+                  <small>Buy-in</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel assessment-panel">
+            <div class="panel-title">
+              <h3>Assumption scorecard</h3>
+              <span>0 = weak evidence, 10 = strong evidence</span>
+            </div>
+            <div id="sliderGrid" class="slider-grid"></div>
+          </div>
+        </section>
+
+        <section class="view" id="stakeholders">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Stakeholder room</p>
+              <h2>Who needs this to be true?</h2>
+            </div>
+            <button class="primary-button" id="addConcern" type="button">Add concern</button>
+          </div>
+          <div class="stakeholder-lab">
+            <div class="panel">
+              <div class="panel-title">
+                <h3>Decision gate board</h3>
+                <span>Power, urgency, support</span>
+              </div>
+              <div id="gateBoard" class="gate-board"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-title">
+                <h3>Stakeholder playbook</h3>
+                <span id="playbookScore">Select signal</span>
+              </div>
+              <label>
+                Viewpoint
+                <select id="stakeholderFocus"></select>
+              </label>
+              <div id="playbook" class="playbook"></div>
+            </div>
+          </div>
+          <div class="stakeholder-grid" id="stakeholderGrid"></div>
+        </section>
+
+        <section class="view" id="market">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Market room</p>
+              <h2>Map competitors and find the opening</h2>
+            </div>
+            <button class="primary-button" id="addCompetitor" type="button">Add competitor</button>
+          </div>
+          <div class="market-layout">
+            <div class="panel">
+              <div class="panel-title">
+                <h3>Competitor matrix</h3>
+                <span>Manual research inputs</span>
+              </div>
+              <div id="competitorList" class="competitor-list"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-title">
+                <h3>Blue ocean signal</h3>
+                <span id="blueOceanScore">0/100</span>
+              </div>
+              <div class="opportunity-meter">
+                <span id="blueOceanMeter"></span>
+              </div>
+              <div id="marketNarrative" class="market-narrative"></div>
+              <div class="panel-title compact-title">
+                <h3>Stakeholder implications</h3>
+                <span>Who cares why</span>
+              </div>
+              <div id="marketImplications" class="implication-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="evidence">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Evidence room</p>
+              <h2>Turn stakeholder doubts into proof</h2>
+            </div>
+            <button class="primary-button" id="addEvidence" type="button">Add evidence</button>
+            <button class="primary-button secondary-button" id="copyIssuePack" type="button">Copy issue pack</button>
+          </div>
+          <div class="evidence-layout">
+            <div class="panel">
+              <div class="panel-title">
+                <h3>Evidence ledger</h3>
+                <span>Claims, proof, confidence</span>
+              </div>
+              <div id="evidenceLedger" class="evidence-ledger"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-title">
+                <h3>Proof gap radar</h3>
+                <span id="proofGapScore">0 gaps</span>
+              </div>
+              <div id="proofGaps" class="proof-gaps"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="alignment">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Alignment room</p>
+              <h2>Simulate the decision meeting</h2>
+            </div>
+          </div>
+          <div class="alignment-layout">
+            <div class="panel">
+              <div class="panel-title">
+                <h3>Negotiation simulator</h3>
+                <span id="alignmentScore">0% aligned</span>
+              </div>
+              <div id="negotiationTable" class="negotiation-table"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-title">
+                <h3>Meeting agenda</h3>
+                <span>Auto-prioritized</span>
+              </div>
+              <ol id="meetingAgenda" class="meeting-agenda"></ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="portfolio">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Portfolio room</p>
+              <h2>Compare ideas like an investor committee</h2>
+            </div>
+            <button class="primary-button" id="saveSnapshot" type="button">Save snapshot</button>
+          </div>
+          <div class="portfolio-layout">
+            <div class="panel">
+              <div class="panel-title">
+                <h3>Idea portfolio</h3>
+                <span id="snapshotCount">0 saved</span>
+              </div>
+              <div id="snapshotGrid" class="snapshot-grid"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-title">
+                <h3>Selection rubric</h3>
+                <span>Committee weighting</span>
+              </div>
+              <div id="portfolioRubric" class="portfolio-rubric"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="launch">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Launch room</p>
+              <h2>Plan the fastest real-world validation test</h2>
+            </div>
+            <button class="primary-button" id="copyLaunchPlan" type="button">Copy launch plan</button>
+          </div>
+          <div class="launch-layout">
+            <div class="panel launch-form">
+              <div class="panel-title">
+                <h3>Market sizing and demand signals</h3>
+                <span>TAM / SAM / SOM + intent</span>
+              </div>
+              <div class="three-col">
+                <label>
+                  TAM
+                  <input id="tam" type="number" min="0" />
+                </label>
+                <label>
+                  SAM %
+                  <input id="samPercent" type="number" min="0" max="100" />
+                </label>
+                <label>
+                  SOM %
+                  <input id="somPercent" type="number" min="0" max="100" />
+                </label>
+              </div>
+              <label>
+                Primary search phrase
+                <input id="searchPhrase" type="text" placeholder="Example: reduce grocery inventory waste" />
+              </label>
+              <label>
+                Main acquisition channel
+                <select id="validationChannel">
+                  <option value="customer interviews">Customer interviews</option>
+                  <option value="landing page">Landing page</option>
+                  <option value="paid ads">Paid ads</option>
+                  <option value="community post">Community post</option>
+                  <option value="outbound email">Outbound email</option>
+                  <option value="concierge pilot">Concierge pilot</option>
+                </select>
+              </label>
+              <div class="three-col">
+                <label>
+                  Visitors / reach
+                  <input id="reach" type="number" min="0" />
+                </label>
+                <label>
+                  Signup target %
+                  <input id="signupTarget" type="number" min="0" max="100" />
+                </label>
+                <label>
+                  Interview target
+                  <input id="interviewTarget" type="number" min="0" />
+                </label>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-title">
+                <h3>Validation output</h3>
+                <span id="launchReadiness">0/100</span>
+              </div>
+              <div id="launchOutput" class="launch-output"></div>
+            </div>
+          </div>
+          <div class="launch-grid">
+            <div class="panel">
+              <div class="panel-title">
+                <h3>Customer interview script</h3>
+                <span>Problem-first</span>
+              </div>
+              <ol id="interviewScript" class="script-list"></ol>
+            </div>
+            <div class="panel">
+              <div class="panel-title">
+                <h3>Landing page copy</h3>
+                <span>Hypothesis test</span>
+              </div>
+              <div id="landingCopy" class="landing-copy"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="fit">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Fit room</p>
+              <h2>Measure product-market fit and design experiments</h2>
+            </div>
+            <button class="primary-button" id="copyPmfSurvey" type="button">Copy PMF survey</button>
+          </div>
+          <div class="fit-layout">
+            <div class="panel fit-form">
+              <div class="panel-title">
+                <h3>Sean Ellis PMF test</h3>
+                <span id="pmfStatus">0% very disappointed</span>
+              </div>
+              <div class="three-col">
+                <label>
+                  Very disappointed
+                  <input id="veryDisappointed" type="number" min="0" />
+                </label>
+                <label>
+                  Somewhat disappointed
+                  <input id="somewhatDisappointed" type="number" min="0" />
+                </label>
+                <label>
+                  Not disappointed
+                  <input id="notDisappointed" type="number" min="0" />
+                </label>
+              </div>
+              <div class="two-col">
+                <label>
+                  N/A or no longer uses
+                  <input id="noLongerUses" type="number" min="0" />
+                </label>
+                <label>
+                  Segment
+                  <input id="pmfSegment" type="text" placeholder="Example: stores with 3+ locations" />
+                </label>
+              </div>
+              <label>
+                Main alternative named by users
+                <input id="pmfAlternative" type="text" placeholder="Example: spreadsheet, consultant, incumbent tool" />
+              </label>
+              <div id="pmfOutput" class="pmf-output"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-title">
+                <h3>Experiment designer</h3>
+                <span id="experimentStrength">Evidence strength</span>
+              </div>
+              <label>
+                Experiment type
+                <select id="experimentType"></select>
+              </label>
+              <div id="experimentPlan" class="experiment-plan"></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">
+              <h3>Assumption kill criteria</h3>
+              <span>Decide before testing</span>
+            </div>
+            <div id="killCriteria" class="kill-criteria"></div>
+          </div>
+        </section>
+
+        <section class="view" id="scenario">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Scenario room</p>
+              <h2>Stress-test the operating plan</h2>
+            </div>
+          </div>
+          <div class="scenario-layout">
+            <div class="panel">
+              <div class="panel-title">
+                <h3>Financial assumptions</h3>
+                <span>First 12 months</span>
+              </div>
+              <div id="scenarioInputs" class="scenario-inputs"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-title">
+                <h3>Scenario outcome</h3>
+                <span id="runwayLabel">Runway view</span>
+              </div>
+              <div class="bars" id="scenarioBars"></div>
+              <div class="scenario-summary" id="scenarioSummary"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="report">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Memo room</p>
+              <h2>Stakeholder-ready recommendation</h2>
+            </div>
+            <button class="primary-button" id="copyReport" type="button">Copy report</button>
+          </div>
+          <div class="report-grid">
+            <article class="panel report-card" id="reportCard"></article>
+            <aside class="panel">
+              <div class="panel-title">
+                <h3>Next experiments</h3>
+                <span>Evidence to collect</span>
+              </div>
+              <ol id="experimentList" class="experiment-list"></ol>
+            </aside>
+          </div>
+          <div class="panel">
+            <div class="panel-title">
+              <h3>Stakeholder commitments</h3>
+              <span>What each party needs before saying yes</span>
+            </div>
+            <div id="commitmentTable" class="commitment-table"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">
+              <h3>Decision-room script</h3>
+              <span>Objections and responses</span>
+            </div>
+            <div id="decisionScript" class="decision-script"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

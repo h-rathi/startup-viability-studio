@@ -1,0 +1,85 @@
+{
+  "idea": "AI replenishment planner for independent grocery stores",
+  "customer": "Owner-operators of 1-10 location grocery stores",
+  "model": "subscription",
+  "promise": "reduce stockouts and food waste within 30 days",
+  "scores": {
+    "pain": 8,
+    "evidence": 6,
+    "market": 7,
+    "solution": 8,
+    "distribution": 6,
+    "economics": 7,
+    "team": 7,
+    "defensibility": 5,
+    "timing": 8,
+    "risk": 6
+  },
+  "scenario": {
+    "price": 89,
+    "customers": 240,
+    "grossMargin": 78,
+    "cac": 130,
+    "monthlyBurn": 26000,
+    "cash": 180000
+  },
+  "extraConcerns": [],
+  "stakeholderFocus": "customer",
+  "evidence": [
+    {
+      "claim": "Store owners lose money from stockouts and expired inventory.",
+      "stakeholder": "customer",
+      "method": "Interview",
+      "proof": "Interview 12 owner-operators and quantify weekly waste plus missed sales.",
+      "confidence": 7
+    },
+    {
+      "claim": "The economics support a subscription business.",
+      "stakeholder": "investor",
+      "method": "Unit model",
+      "proof": "Show CAC under $180, monthly gross profit above $65 per store, and churn risk below 3%.",
+      "confidence": 5
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Inventory spreadsheet",
+      "segment": "Status quo",
+      "price": "Free",
+      "strength": "Every owner already knows how to use it.",
+      "weakness": "No forecasting, alerts, or ordering intelligence."
+    },
+    {
+      "name": "Retail POS inventory module",
+      "segment": "Incumbent SaaS",
+      "price": "$99-299 per month",
+      "strength": "Integrated with checkout and purchasing data.",
+      "weakness": "Built for reporting, not proactive replenishment decisions."
+    }
+  ],
+  "competitorScores": {
+    "saturation": 6,
+    "innovation": 7,
+    "differentiation": 7,
+    "trustGap": 6,
+    "priceGap": 7
+  },
+  "stakeholderPositions": {
+    "founder": 7,
+    "investor": 5,
+    "customer": 6,
+    "team": 7,
+    "partner": 5,
+    "regulator": 5
+  },
+  "pmf": {
+    "veryDisappointed": 12,
+    "somewhatDisappointed": 14,
+    "notDisappointed": 4,
+    "noLongerUses": 2,
+    "segment": "independent grocery owner-operators who reorder weekly",
+    "alternative": "spreadsheet plus POS reports",
+    "experimentType": "concierge"
+  },
+  "snapshots": []
+}

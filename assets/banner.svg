@@ -1,0 +1,23 @@
+<svg width="1280" height="640" viewBox="0 0 1280 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="640" fill="#F7FAF8"/>
+  <path d="M0 476C178 294 330 398 496 236C680 56 854 154 1280 62" stroke="#31594B" stroke-opacity="0.18" stroke-width="42"/>
+  <path d="M0 552C220 350 420 568 648 318C820 130 1020 226 1280 174" stroke="#0B7B86" stroke-opacity="0.18" stroke-width="18"/>
+  <rect x="88" y="86" width="1104" height="468" rx="18" fill="white" stroke="#D9E0DC"/>
+  <rect x="132" y="132" width="310" height="376" rx="12" fill="#F8FBF9" stroke="#D9E0DC"/>
+  <rect x="482" y="132" width="300" height="170" rx="12" fill="#FBFDFC" stroke="#D9E0DC"/>
+  <rect x="482" y="338" width="300" height="170" rx="12" fill="#FBFDFC" stroke="#D9E0DC"/>
+  <rect x="822" y="132" width="326" height="376" rx="12" fill="#FBFDFC" stroke="#D9E0DC"/>
+  <text x="132" y="194" fill="#17211F" font-family="Arial, sans-serif" font-size="46" font-weight="800">Startup Viability Studio</text>
+  <text x="132" y="244" fill="#61706C" font-family="Arial, sans-serif" font-size="24">Stakeholder-first startup validation</text>
+  <text x="132" y="326" fill="#0B7B86" font-family="Arial, sans-serif" font-size="22" font-weight="700">Evidence -> Alignment -> Decision</text>
+  <circle cx="632" cy="217" r="54" stroke="#0B7B86" stroke-width="14"/>
+  <text x="604" y="228" fill="#17211F" font-family="Arial, sans-serif" font-size="34" font-weight="800">82</text>
+  <text x="520" y="394" fill="#17211F" font-family="Arial, sans-serif" font-size="24" font-weight="700">Proof gaps</text>
+  <rect x="520" y="424" width="210" height="14" rx="7" fill="#E9EFEC"/>
+  <rect x="520" y="424" width="132" height="14" rx="7" fill="#B77B1D"/>
+  <text x="862" y="190" fill="#17211F" font-family="Arial, sans-serif" font-size="24" font-weight="700">Stakeholders</text>
+  <rect x="862" y="226" width="230" height="14" rx="7" fill="#31594B"/>
+  <rect x="862" y="274" width="180" height="14" rx="7" fill="#0B7B86"/>
+  <rect x="862" y="322" width="132" height="14" rx="7" fill="#B77B1D"/>
+  <rect x="862" y="370" width="98" height="14" rx="7" fill="#B5525C"/>
+</svg>

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: Startup Viability Studio
+message: If you use this project in research, teaching, or startup education, please cite it.
+type: software
+authors:
+  - name: Startup Viability Studio contributors
+year: 2026
+license: MIT
+repository-code: https://github.com/your-org/startup-viability-studio

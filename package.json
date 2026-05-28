@@ -1,0 +1,25 @@
+{
+  "name": "startup-viability-studio",
+  "version": "1.0.0",
+  "description": "A stakeholder-focused static web app for evaluating startup idea viability.",
+  "private": false,
+  "scripts": {
+    "check": "node --check app.js"
+  },
+  "keywords": [
+    "startup",
+    "idea-validation",
+    "stakeholders",
+    "competitor-analysis",
+    "blue-ocean-strategy",
+    "founder-tools",
+    "product-market-fit",
+    "market-research",
+    "open-source",
+    "customer-discovery",
+    "startup-validation",
+    "tam-sam-som"
+  ],
+  "author": "",
+  "license": "MIT"
+}
